@@ -26,7 +26,16 @@ jobs:
         with:
           cache: true
           channel: stable
-          flutter-version: 3.47.0
+          flutter-version: 3.50.1
+
+      # flutter_tools depends on its sub-packages by relative path since 3.50,
+      # which pub only accepts for local packages, not for `sdk: flutter` ones.
+      # So depend on the SDK's flutter_tools by its absolute path instead.
+      - name: Override flutter_tools with a path dependency
+        run: |
+          FLUTTER_ROOT="$(flutter --version --machine | jq -r .flutterRoot)"
+          printf 'dependency_overrides:\n  flutter_tools:\n    path: %s\n' \
+            "$FLUTTER_ROOT/packages/flutter_tools" > pubspec_overrides.yaml
 
       - name: Install dependencies
         run: flutter pub get

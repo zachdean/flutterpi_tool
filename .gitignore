@@ -5,6 +5,9 @@
 .packages
 build/
 # If you're building an application, you may want to check-in your pubspec.lock
+
+# Machine-specific flutter_tools path override (see README)
+pubspec_overrides.yaml
 pubspec.lock
 
 # Directory created by dartdoc

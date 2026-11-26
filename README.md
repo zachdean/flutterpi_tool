@@ -24,6 +24,16 @@ flutter pub global activate flutterpi_tool ^0.3.0
 
 If you are already using the latest stable flutter SDK, and the command still doesn't work, please open an issue!
 
+### Flutter 3.50 and later
+Since flutter 3.50, `flutter_tools` depends on its own sub-packages by relative path, which pub refuses for a `sdk: flutter` dependency. Until that changes, activate a local checkout with `flutter_tools` overridden by its absolute path:
+
+```shell
+git clone https://github.com/ardera/flutterpi_tool.git && cd flutterpi_tool
+FLUTTER_ROOT="$(flutter --version --machine | jq -r .flutterRoot)"
+printf 'dependency_overrides:\n  flutter_tools:\n    path: %s\n' "$FLUTTER_ROOT/packages/flutter_tools" > pubspec_overrides.yaml
+flutter pub global activate -spath .
+```
+
 ## Usage
 ```console
 $ flutterpi_tool --help
