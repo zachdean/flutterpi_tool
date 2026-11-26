@@ -2,7 +2,10 @@
 
 import 'package:args/command_runner.dart';
 import 'package:flutterpi_tool/src/cli/flutterpi_command.dart';
+import 'package:flutterpi_tool/src/context.dart';
 import 'package:flutterpi_tool/src/fltool/common.dart';
+import 'package:flutterpi_tool/src/fltool/globals.dart' as globals;
+import 'package:unified_analytics/unified_analytics.dart';
 
 class FlutterpiToolCommandRunner extends CommandRunner<void>
     implements FlutterCommandRunner {
@@ -69,6 +72,15 @@ class FlutterpiToolCommandRunner extends CommandRunner<void>
       hide: !verboseHelp,
     );
   }
+
+  @override
+  Analytics get analytics => globals.analytics;
+
+  @override
+  FeatureFlags? get featureFlags => context.get<FeatureFlags>();
+
+  @override
+  ToolContext get toolContext => const GlobalsToolContext();
 
   @override
   String get usageFooter => '';

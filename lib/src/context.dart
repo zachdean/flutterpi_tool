@@ -18,6 +18,14 @@ import 'package:flutterpi_tool/src/more_os_utils.dart';
 
 // ignore: implementation_imports
 import 'package:flutter_tools/src/context_runner.dart' as fl;
+// ignore: implementation_imports
+import 'package:flutter_tools/src/git.dart' show Git;
+// ignore: implementation_imports
+import 'package:flutter_tools/src/native_assets.dart'
+    show TestCompilerNativeAssetsBuilder;
+// ignore: implementation_imports
+import 'package:flutter_tools/src/pre_run_validator.dart' show PreRunValidator;
+import 'package:process/process.dart' show ProcessManager;
 
 Future<V> runInContext<V>(
   FutureOr<V> Function() fn, {
@@ -98,4 +106,96 @@ Future<V> runInContext<V>(
       fl.FlutterHookRunner: () => fl.FlutterHookRunnerNative(),
     },
   );
+}
+
+/// A [fl.ToolContext] that resolves every service from the zone-scoped
+/// globals set up by [runInContext].
+///
+/// Commands may be constructed outside of [runInContext], so the services are
+/// looked up lazily, when they are first used.
+class GlobalsToolContext implements fl.ToolContext {
+  const GlobalsToolContext();
+
+  @override
+  fl.Artifacts get artifacts => globals.artifacts!;
+
+  @override
+  fl.BotDetector get botDetector => globals.botDetector;
+
+  @override
+  fl.Cache get cache => globals.cache;
+
+  @override
+  fl.Config get config => globals.config;
+
+  @override
+  fl.CustomDevicesConfig get customDevicesConfig => globals.customDevicesConfig;
+
+  @override
+  fl.FlutterVersion get flutterVersion => globals.flutterVersion;
+
+  @override
+  fl.FileSystem get fs => globals.fs;
+
+  @override
+  Git get git => globals.git;
+
+  @override
+  fl.LocalEngineLocator get localEngineLocator => globals.localEngineLocator!;
+
+  @override
+  fl.Logger get logger => globals.logger;
+
+  @override
+  TestCompilerNativeAssetsBuilder? get nativeAssetsBuilder =>
+      globals.nativeAssetsBuilder;
+
+  @override
+  fl.OperatingSystemUtils get os => globals.os;
+
+  @override
+  fl.OutputPreferences get outputPreferences => globals.outputPreferences;
+
+  @override
+  fl.PersistentToolState get persistentToolState =>
+      globals.persistentToolState!;
+
+  @override
+  fl.Platform get platform => globals.platform;
+
+  @override
+  PreRunValidator get preRunValidator => globals.preRunValidator;
+
+  @override
+  fl.ProcessInfo get processInfo => globals.processInfo;
+
+  @override
+  ProcessManager get processManager => globals.processManager;
+
+  @override
+  fl.ProcessUtils get processUtils => globals.processUtils;
+
+  @override
+  fl.FlutterProjectFactory get projectFactory => globals.projectFactory;
+
+  @override
+  fl.ShutdownHooks get shutdownHooks => globals.shutdownHooks;
+
+  @override
+  fl.Signals get signals => globals.signals;
+
+  @override
+  fl.Stdio get stdio => globals.stdio;
+
+  @override
+  fl.SystemClock get systemClock => globals.systemClock;
+
+  @override
+  fl.AnsiTerminal get terminal => globals.terminal;
+
+  @override
+  fl.UserMessages get userMessages => globals.userMessages;
+
+  @override
+  fl.FileSystemUtils get fileSystemUtils => globals.fsUtils;
 }
