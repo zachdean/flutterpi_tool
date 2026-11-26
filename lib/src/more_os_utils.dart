@@ -79,6 +79,17 @@ class MoreOperatingSystemUtilsWrapper implements MoreOperatingSystemUtils {
   HostPlatform get hostPlatform => os.hostPlatform;
 
   @override
+  HostPlatform get defaultHostPlatform => os.defaultHostPlatform;
+
+  @override
+  HostPlatform? get hostPlatformOverride => os.hostPlatformOverride;
+
+  @override
+  set hostPlatformOverride(HostPlatform? value) {
+    os.hostPlatformOverride = value;
+  }
+
+  @override
   FlutterpiHostPlatform get fpiHostPlatform {
     return switch (hostPlatform) {
       HostPlatform.darwin_x64 => FlutterpiHostPlatform.darwinX64,
@@ -230,6 +241,17 @@ class DelegatingMoreOsUtils implements MoreOperatingSystemUtils {
 
   @override
   HostPlatform get hostPlatform => delegate.hostPlatform;
+
+  @override
+  HostPlatform get defaultHostPlatform => delegate.defaultHostPlatform;
+
+  @override
+  HostPlatform? get hostPlatformOverride => delegate.hostPlatformOverride;
+
+  @override
+  set hostPlatformOverride(HostPlatform? value) {
+    delegate.hostPlatformOverride = value;
+  }
 
   @override
   FlutterpiHostPlatform get fpiHostPlatform => delegate.fpiHostPlatform;
