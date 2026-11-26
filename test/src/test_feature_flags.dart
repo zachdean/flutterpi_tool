@@ -19,9 +19,10 @@ class TestFeatureFlags implements fl.FeatureFlags {
     this.isDartDataAssetsEnabled = false,
     this.isUISceneMigrationEnabled = false,
     this.isWindowingEnabled = false,
-    this.isAccessibilityEvaluationsEnabled = false,
     this.isRiscv64SupportEnabled = false,
     this.isMacOSArm64OnlyEnabled = false,
+    this.isHcppEnabled = false,
+    this.isToolExtensionsEnabled = false,
   });
 
   @override
@@ -76,13 +77,16 @@ class TestFeatureFlags implements fl.FeatureFlags {
   final bool isWindowingEnabled;
 
   @override
-  final bool isAccessibilityEvaluationsEnabled;
-
-  @override
   final bool isRiscv64SupportEnabled;
 
   @override
   final bool isMacOSArm64OnlyEnabled;
+
+  @override
+  final bool isHcppEnabled;
+
+  @override
+  final bool isToolExtensionsEnabled;
 
   @override
   bool isEnabled(fl.Feature feature) {
@@ -104,9 +108,10 @@ class TestFeatureFlags implements fl.FeatureFlags {
       fl.dartDataAssets => isDartDataAssetsEnabled,
       fl.uiSceneMigration => isUISceneMigrationEnabled,
       fl.windowingFeature => isWindowingEnabled,
-      fl.accessibilityEvaluationsFeature => isAccessibilityEvaluationsEnabled,
       fl.riscv64 => isRiscv64SupportEnabled,
       fl.macOSArm64Only => isMacOSArm64OnlyEnabled,
+      fl.hcpp => isHcppEnabled,
+      fl.toolExtensionsFeature => isToolExtensionsEnabled,
       _ => false,
     };
   }
@@ -130,9 +135,10 @@ class TestFeatureFlags implements fl.FeatureFlags {
         fl.dartDataAssets,
         fl.uiSceneMigration,
         fl.windowingFeature,
-        fl.accessibilityEvaluationsFeature,
         fl.riscv64,
         fl.macOSArm64Only,
+        fl.hcpp,
+        fl.toolExtensionsFeature,
       ];
 
   @override
