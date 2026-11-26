@@ -55,6 +55,7 @@ class FakeDevice implements fl.Device {
     String? sdkNameAndVersion,
     fl.TargetPlatform? targetPlatform,
     String? targetPlatformDisplayName,
+    fl.CpuArch? cpuArch,
     this.category = fl.Category.mobile,
     this.platformType = fl.PlatformType.android,
     this.connectionInterface = fl.DeviceConnectionInterface.attached,
@@ -63,6 +64,7 @@ class FakeDevice implements fl.Device {
             Future.value(targetPlatform ?? fl.TargetPlatform.android_arm64),
         targetPlatformDisplayName =
             Future.value(targetPlatformDisplayName ?? 'Android (arm64)'),
+        cpuArch = Future.value(cpuArch ?? fl.CpuArch.arm64),
         isSupportedFn = (() => Future.value(true));
 
   @override
@@ -141,6 +143,9 @@ class FakeDevice implements fl.Device {
 
   @override
   Future<String> targetPlatformDisplayName;
+
+  @override
+  Future<fl.CpuArch> cpuArch;
 
   // Methods and function fields
   @override
